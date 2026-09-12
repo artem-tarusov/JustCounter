@@ -34,7 +34,7 @@ val Typography = Typography(
         fontFamily = Rubik,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
-        lineHeight = 14.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.5.sp
     ),
     bodySmall = TextStyle(

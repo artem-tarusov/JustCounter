@@ -46,7 +46,6 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun Drawer(
@@ -255,9 +254,8 @@ private fun FeedbackEmailText() {
             .fillMaxWidth()
             .padding(horizontal = Dimensions.Spacing.medium)
             .padding(bottom = Dimensions.Spacing.medium),
-        style = MaterialTheme.typography.bodyMedium.copy(
+        style = MaterialTheme.typography.labelLarge.copy(
             textAlign = TextAlign.Center,
-            fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     )
