@@ -83,4 +83,7 @@
         <item>@string/default_counter_name_capybara</item>
         <item>@string/default_counter_name_fennec_fox</item>
     </string-array>
+    <string name="counter_vibration">App vibration</string>
+    <string name="vibration_on">On</string>
+    <string name="vibration_off">Off</string>
 </resources>

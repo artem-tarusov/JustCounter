@@ -35,6 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -56,6 +58,8 @@ fun CounterFullScreenCard(
     callbacks: CounterFullScreenCallbacks,
     modifier: Modifier = Modifier
 ) {
+    val hapticFeedback = LocalHapticFeedback.current
+
     val contentAlpha by animateFloatAsState(
         targetValue = if (removeMode) 0.5f else 1f,
         animationSpec = tween(durationMillis = 300)
@@ -180,7 +184,10 @@ fun CounterFullScreenCard(
                                 contentColor = contentColor,
                                 contentAlpha = contentAlpha,
                                 enabled = !removeMode,
-                                onClick = { callbacks.onMinusClick(state.steps[index]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onMinusClick(state.steps[index])
+                                },
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -192,7 +199,10 @@ fun CounterFullScreenCard(
                                 contentColor = contentColor,
                                 contentAlpha = contentAlpha,
                                 enabled = !removeMode,
-                                onClick = { callbacks.onPLusClick(state.steps[index]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onPLusClick(state.steps[index])
+                                },
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -212,7 +222,10 @@ fun CounterFullScreenCard(
                         modifier = Modifier
                             .weight(1f)
                             .clickable(
-                                onClick = { callbacks.onMinusClick(state.steps[0]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onMinusClick(state.steps[0])
+                                },
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(
                                     bounded = false,
@@ -239,7 +252,10 @@ fun CounterFullScreenCard(
                         modifier = Modifier
                             .weight(1f)
                             .clickable(
-                                onClick = { callbacks.onPLusClick(state.steps[0]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onPLusClick(state.steps[0])
+                                },
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(
                                     bounded = false,

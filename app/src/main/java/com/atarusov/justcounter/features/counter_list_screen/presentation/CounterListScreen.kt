@@ -51,6 +51,7 @@ import com.atarusov.justcounter.features.counter_list_screen.presentation.mvi.en
 import com.atarusov.justcounter.features.counter_list_screen.presentation.mvi.entities.OneTimeEvent
 import com.atarusov.justcounter.features.counter_list_screen.presentation.mvi.entities.State
 import com.atarusov.justcounter.features.counter_list_screen.presentation.components.CounterItem
+import com.atarusov.justcounter.shared_features.vibration.presentation.VibrationToggleButton
 import com.atarusov.justcounter.ui.theme.Dimensions
 import com.atarusov.justcounter.ui.theme.JustCounterTheme
 import com.atarusov.justcounter.ui.theme.dangerRed
@@ -176,6 +177,11 @@ private fun CounterListTopAppBar(
             }
         },
         actions = {
+            VibrationToggleButton(
+                modifier = Modifier
+                    .padding(end = Dimensions.Spacing.small)
+                    .size(Dimensions.Size.medium)
+            )
             IconButton(
                 onClick = onRemoveModeSwitch,
                 modifier = Modifier

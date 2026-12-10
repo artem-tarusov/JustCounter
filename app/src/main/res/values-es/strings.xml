@@ -57,4 +57,7 @@
     <string name="drawer_category_item_selected_description">Seleccionada</string>
     <string name="drawer_category_list_edit_delete_hint">Desliza a la izquierda sobre una categoría para editarla o eliminarla</string>
 
+    <string name="counter_vibration">Vibración de la aplicación</string>
+    <string name="vibration_on">Activada</string>
+    <string name="vibration_off">Desactivada</string>
 </resources>

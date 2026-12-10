@@ -1,9 +1,5 @@
 package com.atarusov.justcounter.features.category_drawer.presentation
 
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,25 +24,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.atarusov.justcounter.R
-import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.Action
-import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.OneTimeEvent
-import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.State
 import com.atarusov.justcounter.features.category_drawer.presentation.components.AddCategoryItem
 import com.atarusov.justcounter.features.category_drawer.presentation.components.NoCategoryItem
 import com.atarusov.justcounter.features.category_drawer.presentation.components.RegularCategoryItem
+import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.Action
+import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.OneTimeEvent
+import com.atarusov.justcounter.features.category_drawer.presentation.mvi.entities.State
 import com.atarusov.justcounter.shared_features.hints.presentation.DismissableHintCard
 import com.atarusov.justcounter.ui.theme.Dimensions
 import com.atarusov.justcounter.ui.theme.JustCounterTheme
 import sh.calvin.reorderable.DragGestureDetector
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun Drawer(

@@ -194,7 +194,10 @@ fun CounterItem(
                         modifier = Modifier
                             .weight(1f)
                             .clickable(
-                                onClick = { callbacks.onMinusClick(state.steps[0]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onMinusClick(state.steps[0])
+                                },
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(bounded = false, radius = Dimensions.Radius.large),
                                 enabled = !removeMode
@@ -218,7 +221,10 @@ fun CounterItem(
                         modifier = Modifier
                             .weight(1f)
                             .clickable(
-                                onClick = { callbacks.onPLusClick(state.steps[0]) },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    callbacks.onPLusClick(state.steps[0])
+                                },
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(bounded = false, radius = Dimensions.Radius.large),
                                 enabled = !removeMode
@@ -253,7 +259,10 @@ fun CounterItem(
                         contentColor = contentColor,
                         contentAlpha = contentAlpha,
                         enabled = !removeMode,
-                        onClick = { callbacks.onMinusClick(state.steps[index]) }
+                        onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                            callbacks.onMinusClick(state.steps[index])
+                        }
                     )
                 }
             }
@@ -265,7 +274,10 @@ fun CounterItem(
                         contentColor = contentColor,
                         contentAlpha = contentAlpha,
                         enabled = !removeMode,
-                        onClick = { callbacks.onPLusClick(state.steps[index]) }
+                        onClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                            callbacks.onPLusClick(state.steps[index])
+                        }
                     )
                 }
             }
