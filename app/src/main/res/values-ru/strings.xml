@@ -60,4 +60,6 @@
     <string name="counter_vibration">Вибрация приложения</string>
     <string name="vibration_on">Включена</string>
     <string name="vibration_off">Выключена</string>
+    <string name="vibration_read_error">Не удалось загрузить настройку вибрации. Вибрация выключена.</string>
+    <string name="vibration_write_error">Не удалось сохранить настройку вибрации. Выбор действует до перезапуска приложения.</string>
 </resources>

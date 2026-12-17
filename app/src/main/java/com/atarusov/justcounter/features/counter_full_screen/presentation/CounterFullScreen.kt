@@ -29,6 +29,7 @@ import com.atarusov.justcounter.features.counter_full_screen.presentation.compon
 import com.atarusov.justcounter.features.counter_full_screen.presentation.mvi.entities.Action
 import com.atarusov.justcounter.features.counter_full_screen.presentation.mvi.entities.OneTimeEvent
 import com.atarusov.justcounter.features.counter_full_screen.presentation.mvi.entities.State
+import com.atarusov.justcounter.shared_features.vibration.presentation.LocalVibrationSettings
 import com.atarusov.justcounter.shared_features.vibration.presentation.VibrationToggleButton
 import com.atarusov.justcounter.ui.theme.Dimensions
 import com.atarusov.justcounter.ui.theme.JustCounterTheme
@@ -102,6 +103,9 @@ private fun CounterFullScreenTopAppBar(
     onBackPressed: () -> Unit,
     onRemoveModeSwitch: () -> Unit
 ) {
+    val vibration = LocalVibrationSettings.current
+    val vibrationEnabled by vibration.enabled.collectAsStateWithLifecycle()
+
     var isNavigatingBack by remember { mutableStateOf(false) }
 
     TopAppBar(
@@ -132,6 +136,8 @@ private fun CounterFullScreenTopAppBar(
         },
         actions = {
             VibrationToggleButton(
+                vibrationEnabled = vibrationEnabled,
+                onToggle = vibration.onToggle,
                 modifier = Modifier
                     .padding(end = Dimensions.Spacing.small)
                     .size(Dimensions.Size.medium)

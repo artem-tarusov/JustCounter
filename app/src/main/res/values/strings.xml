@@ -86,4 +86,6 @@
     <string name="counter_vibration">App vibration</string>
     <string name="vibration_on">On</string>
     <string name="vibration_off">Off</string>
+    <string name="vibration_read_error">Could not load the vibration setting. Vibration is off.</string>
+    <string name="vibration_write_error">Could not save the vibration setting. Your choice applies until the app restarts.</string>
 </resources>

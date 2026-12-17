@@ -7,20 +7,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.atarusov.justcounter.shared_features.vibration.data.VibrationRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
-val LocalVibrationRepository = compositionLocalOf<VibrationRepository?> { null }
+data class VibrationSettings(
+    val enabled: StateFlow<Boolean?> = MutableStateFlow(null),
+    val onToggle: () -> Unit = {}
+)
+
+val LocalVibrationSettings = compositionLocalOf { VibrationSettings() }
 
 @Composable
 fun ProvideVibrationSettings(
-    repository: VibrationRepository,
+    enabled: StateFlow<Boolean?>,
+    onToggle: () -> Unit,
     content: @Composable () -> Unit
 ) {
+    val settings = remember(enabled, onToggle) { VibrationSettings(enabled, onToggle) }
     val systemHaptics = LocalHapticFeedback.current
-    val haptics = remember(repository, systemHaptics) {
+    val haptics = remember(enabled, systemHaptics) {
         object : HapticFeedback {
             override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
-                if (repository.enabled.value == true) {
+                if (enabled.value == true) {
                     systemHaptics.performHapticFeedback(hapticFeedbackType)
                 }
             }
@@ -29,7 +37,7 @@ fun ProvideVibrationSettings(
 
     CompositionLocalProvider(
         LocalHapticFeedback provides haptics,
-        LocalVibrationRepository provides repository,
+        LocalVibrationSettings provides settings,
         content = content
     )
 }

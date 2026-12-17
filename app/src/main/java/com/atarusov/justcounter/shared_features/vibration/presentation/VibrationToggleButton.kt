@@ -10,20 +10,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.atarusov.justcounter.R
 import com.atarusov.justcounter.ui.theme.Dimensions
 
 @Composable
-fun VibrationToggleButton(modifier: Modifier = Modifier) {
-    val repository = LocalVibrationRepository.current
-    val vibrationEnabled = repository?.enabled?.collectAsStateWithLifecycle()?.value
+fun VibrationToggleButton(
+    vibrationEnabled: Boolean?,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val vibrationState = stringResource(
         if (vibrationEnabled == true) R.string.vibration_on else R.string.vibration_off
     )
     IconToggleButton(
         checked = vibrationEnabled == true,
-        onCheckedChange = { repository?.toggle() },
+        onCheckedChange = { onToggle() },
         enabled = vibrationEnabled != null,
         modifier = modifier.semantics { stateDescription = vibrationState }
     ) {
@@ -38,4 +39,3 @@ fun VibrationToggleButton(modifier: Modifier = Modifier) {
         )
     }
 }
-

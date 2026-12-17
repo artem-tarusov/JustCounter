@@ -60,4 +60,6 @@
     <string name="counter_vibration">Vibración de la aplicación</string>
     <string name="vibration_on">Activada</string>
     <string name="vibration_off">Desactivada</string>
+    <string name="vibration_read_error">No se pudo cargar el ajuste de vibración. La vibración está desactivada.</string>
+    <string name="vibration_write_error">No se pudo guardar el ajuste de vibración. Tu elección se aplica hasta reiniciar la aplicación.</string>
 </resources>
